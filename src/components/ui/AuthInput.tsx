@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Lock, User, Phone, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
+import { Mail, Lock, User, Phone, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { useStorefront } from "@/app/layout";
 
 export type AuthMode = "login" | "register";
@@ -40,7 +40,10 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const updateField = <K extends keyof AuthFormValues>(key: K, val: AuthFormValues[K]) => {
+  const updateField = <K extends keyof AuthFormValues>(
+    key: K,
+    val: AuthFormValues[K]
+  ) => {
     setValues((prev) => ({ ...prev, [key]: val }));
     if (errorMsg) setErrorMsg(null);
   };
@@ -91,73 +94,7 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
   }`;
 
   return (
-    <div
-      className={`w-full rounded-2xl border p-6 transition-colors sm:p-8 ${
-        isLight
-          ? "border-slate-200 bg-white text-slate-900 shadow-xs"
-          : "border-blue-300/25 bg-brand-electric text-white"
-      }`}
-    >
-      {/* Top Bar Form */}
-      <div
-        className={`mb-6 flex flex-wrap items-center justify-between gap-3 border-b pb-5 ${
-          isLight ? "border-slate-200" : "border-blue-300/20"
-        }`}
-      >
-        <div>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-0.5 text-[11px] font-bold ${
-              isLight
-                ? "border border-blue-200 bg-blue-50 text-brand-electric"
-                : "bg-brand-navy text-brand-accent"
-            }`}
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Portal
-          </span>
-          <h2
-            className={`mt-2 font-heading text-2xl font-extrabold ${
-              isLight ? "text-slate-900" : "text-white"
-            }`}
-          >
-            {isRegister ? "Daftar Akun" : "Masuk Akun"}
-          </h2>
-        </div>
-
-        {/* Switcher Login / Register */}
-        <div
-          className={`inline-flex rounded-lg border p-1 text-xs font-bold ${
-            isLight ? "border-slate-200 bg-slate-100" : "border-blue-300/25 bg-brand-navy/60"
-          }`}
-        >
-          <a
-            href="/login"
-            className={`rounded-md px-3 py-1.5 transition ${
-              !isRegister
-                ? "bg-brand-accent text-brand-navy"
-                : isLight
-                ? "text-slate-600 hover:text-slate-900"
-                : "text-blue-100 hover:text-white"
-            }`}
-          >
-            Login
-          </a>
-          <a
-            href="/register"
-            className={`rounded-md px-3 py-1.5 transition ${
-              isRegister
-                ? "bg-brand-accent text-brand-navy"
-                : isLight
-                ? "text-slate-600 hover:text-slate-900"
-                : "text-blue-100 hover:text-white"
-            }`}
-          >
-            Register
-          </a>
-        </div>
-      </div>
-
-      {/* Pesan Error */}
+    <div className="w-full">
       {errorMsg && (
         <div
           role="alert"
@@ -284,14 +221,20 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"}
+                    aria-label={
+                      showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+                    }
                     className={`absolute right-2.5 top-2.5 rounded p-0.5 ${
                       isLight
                         ? "text-slate-400 hover:text-slate-700"
                         : "text-blue-200/70 hover:text-white"
                     }`}
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -316,7 +259,9 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
                     type={showConfirmPassword ? "text" : "password"}
                     autoComplete="new-password"
                     value={values.password_confirmation}
-                    onChange={(e) => updateField("password_confirmation", e.target.value)}
+                    onChange={(e) =>
+                      updateField("password_confirmation", e.target.value)
+                    }
                     placeholder="Ulangi kata sandi"
                     className={`${inputBaseClass} pl-9 pr-10`}
                   />
@@ -324,7 +269,9 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
                     aria-label={
-                      showConfirmPassword ? "Sembunyikan konfirmasi sandi" : "Lihat konfirmasi sandi"
+                      showConfirmPassword
+                        ? "Sembunyikan konfirmasi sandi"
+                        : "Lihat konfirmasi sandi"
                     }
                     className={`absolute right-2.5 top-2.5 rounded p-0.5 ${
                       isLight
@@ -399,14 +346,20 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"}
+                  aria-label={
+                    showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+                  }
                   className={`absolute right-2.5 top-2.5 rounded p-0.5 ${
                     isLight
                       ? "text-slate-400 hover:text-slate-700"
                       : "text-blue-200/70 hover:text-white"
                   }`}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </button>
               </div>
             </div>
@@ -419,7 +372,9 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
                   onChange={(e) => updateField("remember", e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 accent-brand-electric"
                 />
-                <span className={isLight ? "text-slate-600" : "text-blue-100"}>Ingat saya</span>
+                <span className={isLight ? "text-slate-600" : "text-blue-100"}>
+                  Ingat saya
+                </span>
               </label>
             </div>
           </>
@@ -441,39 +396,6 @@ export default function AuthInput({ mode, onSubmitPreview }: AuthInputProps) {
           <ArrowRight className="h-4 w-4" />
         </button>
       </form>
-
-      {/* Footer Switch Link */}
-      <div
-        className={`mt-6 border-t pt-4 text-center text-xs ${
-          isLight ? "border-slate-200 text-slate-600" : "border-blue-300/20 text-blue-100"
-        }`}
-      >
-        {isRegister ? (
-          <>
-            Sudah punya akun?{" "}
-            <a
-              href="/login"
-              className={`font-extrabold underline-offset-2 hover:underline ${
-                isLight ? "text-brand-electric" : "text-brand-accent"
-              }`}
-            >
-              Masuk di sini
-            </a>
-          </>
-        ) : (
-          <>
-            Belum punya akun?{" "}
-            <a
-              href="/register"
-              className={`font-extrabold underline-offset-2 hover:underline ${
-                isLight ? "text-brand-electric" : "text-brand-accent"
-              }`}
-            >
-              Daftar sekarang
-            </a>
-          </>
-        )}
-      </div>
     </div>
   );
 }
